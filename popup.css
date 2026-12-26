@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1f2328;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --border: #d0d7de;
+  --accent: #2563eb;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e6edf3;
+    --bg: #161b22;
+    --muted: #8b949e;
+    --border: #30363d;
+    --accent: #58a6ff;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 360px;
+  margin: 0;
+  padding: 12px 14px 14px;
+  font: 13px/1.5 system-ui, "Microsoft YaHei", sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+}
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+h1 { font-size: 14px; margin: 0; }
+h2 { font-size: 12px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; }
+
+#dropzone {
+  border: 1.5px dashed var(--border);
+  border-radius: 8px;
+  padding: 18px 10px;
+  text-align: center;
+  color: var(--muted);
+  outline: none;
+  transition: border-color .15s, background .15s;
+}
+#dropzone.over, #dropzone:focus {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+}
+.hint { margin: 0; }
+button {
+  font: inherit;
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+button:hover { border-color: var(--accent); color: var(--accent); }
+button.primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
+}
+button.primary:hover { color: #fff; filter: brightness(1.08); }
+
+.status { min-height: 18px; margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.status.error { color: #b91c1c; }
+
+.row { display: flex; gap: 6px; }
+.row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  padding: 5px 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+}
+
+#historyWrap ul { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow: auto; }
+#historyWrap li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 0;
+  border-top: 1px solid var(--border);
+}
+#historyWrap .text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#historyWrap .time { font-size: 11px; color: var(--muted); flex-shrink: 0; }
+#historyWrap li button { padding: 2px 7px; font-size: 12px; flex-shrink: 0; }
